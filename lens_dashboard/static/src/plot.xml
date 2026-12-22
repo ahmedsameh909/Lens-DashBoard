@@ -1,0 +1,34 @@
+<templates xml:space="preserve">
+    <t t-name="lens_dashboard.Chart">
+        <t t-call-slot="default" ready="!!this.state.result" open="() => this.open()"/>
+        <div class="ln-display" t-att-class="{'ln-live': !this.props.preview}">
+            <div t-if="this.state.error" class="ln-status text-danger" role="alert" t-out="this.state.error"/>
+            <div t-elif="!this.state.result" class="ln-status"><i class="spinner-border spinner-border-sm" aria-label="Loading"/></div>
+            <t t-else="">
+                <div t-if="!this.state.result.points.length" class="ln-status">No matching records</div>
+                <LensPlot t-else="" tile="this.props.tile" result="this.state.result" open.bind="this.open"/>
+                <small t-if="this.notes" class="ln-foot text-truncate" t-att-title="this.notes" t-out="this.notes"/>
+            </t>
+        </div>
+    </t>
+    <t t-name="lens_dashboard.Plot">
+        <button t-if="this.kind === 'kpi'" class="ln-value" t-on-click="() => this.props.open(this.points[0].domain)"
+                t-att-title="this.format(this.points[0].value)">
+            <bdi t-out="this.format(this.points[0].value)"/>
+        </button>
+        <div t-elif="this.kind === 'table'" class="ln-table">
+            <table class="table table-sm table-hover mb-0">
+                <thead><tr><th t-out="this.props.result.group"/><th class="text-end" t-out="this.props.result.measure"/></tr></thead>
+                <tbody><tr t-foreach="this.points" t-as="point" t-key="point_index" t-on-click="() => this.props.open(point.domain)">
+                    <td t-out="point.label"/><td class="text-end"><bdi t-out="this.format(point.value)"/></td>
+                </tr></tbody>
+            </table>
+        </div>
+        <t t-else="">
+            <small t-if="this.kind !== this.props.tile.kind" class="text-muted">Bars show zero or negative values.</small>
+            <div class="ln-plot">
+                <canvas t-ref="this.chart.ref" t-att-aria-label="this.props.tile.title" role="img"/>
+            </div>
+        </t>
+    </t>
+</templates>

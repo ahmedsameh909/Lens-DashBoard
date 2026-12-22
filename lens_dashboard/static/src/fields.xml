@@ -1,0 +1,69 @@
+<templates xml:space="preserve">
+    <t t-name="lens_dashboard.Picker">
+        <SelectMenu choices="this.props.choices" value="this.props.value" onSelect="this.props.select"
+                    required="true" autoSort="false" disabled="!!this.props.disabled"
+                    class="'ln-picker'" menuClass="'ln-choice-menu'"
+                    searchPlaceholder="this.placeholder">
+            <t t-if="this.selected">
+                <span class="ln-selected">
+                    <strong t-out="this.selected.label"/>
+                    <bdi t-if="this.props.source" dir="ltr" t-out="this.selected.value + '  ·  ' + this.selected.table"/>
+                    <bdi t-elif="this.selected.type" dir="ltr" t-out="this.selected.value"/>
+                </span>
+            </t>
+            <t t-else="" t-out="this.props.value"/>
+            <t t-set-slot="choice" t-slot-scope="slot">
+                <t t-set="item" t-value="slot.data"/>
+                <div class="ln-choice">
+                    <div>
+                        <strong><i t-if="item.pinned" class="oi me-1" data-icon="star"/><t t-out="item.label"/></strong>
+                        <bdi t-if="this.props.source" dir="ltr" t-out="item.value + '  ·  ' + item.table"/>
+                        <bdi t-elif="item.type" dir="ltr" t-out="item.value"/>
+                    </div>
+                    <small t-if="item.section or item.type" t-out="item.section || item.type"/>
+                </div>
+            </t>
+        </SelectMenu>
+    </t>
+    <t t-name="lens_dashboard.FieldDirectory">
+        <Dialog title="this.title" size="'lg'" bodyClass="'ln-directory'">
+            <div class="ln-field-search">
+                <input class="form-control" type="search" t-att-value="this.state.query" t-on-input="(ev) => this.state.query = ev.target.value" placeholder="Search by field name or type" autofocus="autofocus"/>
+                <select t-on-change="(ev) => this.state.mode = ev.target.value" class="form-select" aria-label="Field usage">
+                    <option value="fields" t-att-selected="this.state.mode === 'fields'">All fields</option>
+                    <option value="measures" t-att-selected="this.state.mode === 'measures'">Column field</option>
+                    <option value="groups" t-att-selected="this.state.mode === 'groups'">Row field</option>
+                    <option value="dates" t-att-selected="this.state.mode === 'dates'">Date fields</option>
+                    <option value="computed" t-att-selected="this.state.mode === 'computed'">Not stored</option>
+                </select>
+            </div>
+            <div class="ln-field-meta">
+                <bdi dir="ltr"><t t-out="this.props.source.value"/> · <t t-out="this.props.source.table"/></bdi>
+                <span><t t-out="this.results.length"/> / <t t-out="this.rows.length"/></span>
+            </div>
+            <div class="ln-field-list">
+                <div t-if="!this.results.length" class="text-center text-muted py-4">No matching fields</div>
+                <div class="ln-field-row" t-foreach="this.results" t-as="field" t-key="field.value">
+                    <div>
+                        <strong t-out="field.label"/>
+                        <bdi dir="ltr" t-out="field.value"/>
+                    </div>
+                    <div>
+                        <bdi dir="ltr" t-out="field.type"/>
+                        <small t-if="field.relation" dir="ltr" t-out="field.relation"/>
+                        <small t-if="!field.store">Not stored</small>
+                    </div>
+                    <div class="ln-uses">
+                        <button t-if="this.props.info.measures[field.value]" t-on-click="() => this.choose('measures', field.value)">Column field</button>
+                        <button t-if="this.props.info.distinct[field.value]" t-on-click="() => this.choose('distinct', field.value)">Count distinct</button>
+                        <button t-if="this.props.info.groups[field.value]" t-on-click="() => this.choose('groups', field.value)">Row field</button>
+                        <button t-if="this.props.info.dates[field.value] and !this.props.ledger" t-on-click="() => this.choose('dates', field.value)">Date field</button>
+                        <small t-if="field.searchable" title="Available in the filter editor"><i class="oi" data-icon="filter_alt"/> Filter</small>
+                        <small t-elif="!this.props.info.groups[field.value]">Display only</small>
+                    </div>
+                </div>
+            </div>
+            <t t-set-slot="footer"><button class="btn btn-secondary" t-on-click="this.props.close">Close</button></t>
+        </Dialog>
+    </t>
+</templates>

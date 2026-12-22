@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_lens_dashboard_user,Lens dashboards,lens.dashboard,base.group_user,crud,
+rule_dashboard_owner,Lens dashboards belong to their creator and company,lens.dashboard,,crud,"[('create_uid', '=', user.id), ('company_id', 'in', company_ids)]"
+access_lens_source_user,Lens sources,lens.source,base.group_user,r,
+access_lens_source_system,Lens source settings,lens.source,base.group_system,crud,
