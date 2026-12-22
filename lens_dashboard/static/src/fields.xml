@@ -1,0 +1,69 @@
+<templates xml:space="preserve">
+    <t t-name="lens_dashboard.Picker">
+        <SelectMenu choices="props.choices" value="props.value" onSelect="props.select"
+                    required="true" autoSort="false" disabled="!!props.disabled"
+                    class="'ln-picker'" menuClass="'ln-choice-menu'"
+                    searchPlaceholder="placeholder" fuzzyLookupFn.bind="searchKey">
+            <t t-if="selected">
+                <span class="ln-selected">
+                    <strong t-esc="selected.label"/>
+                    <bdi t-if="props.source" dir="ltr" t-esc="selected.value + '  ·  ' + selected.table"/>
+                    <bdi t-elif="selected.type" dir="ltr" t-esc="selected.value"/>
+                </span>
+            </t>
+            <t t-else="" t-esc="props.value"/>
+            <t t-set-slot="choice" t-slot-scope="slot">
+                <t t-set="item" t-value="slot.data"/>
+                <div class="ln-choice">
+                    <div>
+                        <strong><i t-if="item.pinned" class="fa fa-star me-1"/><t t-esc="item.label"/></strong>
+                        <bdi t-if="props.source" dir="ltr" t-esc="item.value + '  ·  ' + item.table"/>
+                        <bdi t-elif="item.type" dir="ltr" t-esc="item.value"/>
+                    </div>
+                    <small t-if="item.section or item.type" t-esc="item.section || item.type"/>
+                </div>
+            </t>
+        </SelectMenu>
+    </t>
+    <t t-name="lens_dashboard.FieldDirectory">
+        <Dialog title="title" size="'lg'" bodyClass="'ln-directory'">
+            <div class="ln-field-search">
+                <input class="form-control" type="search" t-model="state.query" placeholder="Search by field name or type" autofocus="autofocus"/>
+                <select t-model="state.mode" class="form-select" aria-label="Field usage">
+                    <option value="fields">All fields</option>
+                    <option value="measures">Column field</option>
+                    <option value="groups">Row field</option>
+                    <option value="dates">Date fields</option>
+                    <option value="computed">Not stored</option>
+                </select>
+            </div>
+            <div class="ln-field-meta">
+                <bdi dir="ltr"><t t-esc="props.source.value"/> · <t t-esc="props.source.table"/></bdi>
+                <span><t t-esc="results.length"/> / <t t-esc="rows.length"/></span>
+            </div>
+            <div class="ln-field-list">
+                <div t-if="!results.length" class="text-center text-muted py-4">No matching fields</div>
+                <div class="ln-field-row" t-foreach="results" t-as="field" t-key="field.value">
+                    <div>
+                        <strong t-esc="field.label"/>
+                        <bdi dir="ltr" t-esc="field.value"/>
+                    </div>
+                    <div>
+                        <bdi dir="ltr" t-esc="field.type"/>
+                        <small t-if="field.relation" dir="ltr" t-esc="field.relation"/>
+                        <small t-if="!field.store">Not stored</small>
+                    </div>
+                    <div class="ln-uses">
+                        <button t-if="props.info.measures[field.value]" t-on-click="() => this.choose('measures', field.value)">Column field</button>
+                        <button t-if="props.info.distinct[field.value]" t-on-click="() => this.choose('distinct', field.value)">Count distinct</button>
+                        <button t-if="props.info.groups[field.value]" t-on-click="() => this.choose('groups', field.value)">Row field</button>
+                        <button t-if="props.info.dates[field.value] and !props.ledger" t-on-click="() => this.choose('dates', field.value)">Date field</button>
+                        <small t-if="field.searchable" title="Available in the filter editor"><i class="fa fa-filter"/> Filter</small>
+                        <small t-elif="!props.info.groups[field.value]">Display only</small>
+                    </div>
+                </div>
+            </div>
+            <t t-set-slot="footer"><button class="btn btn-secondary" t-on-click="props.close">Close</button></t>
+        </Dialog>
+    </t>
+</templates>

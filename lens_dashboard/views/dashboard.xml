@@ -1,0 +1,31 @@
+<odoo>
+    <record id="action_lens" model="ir.actions.client">
+        <field name="name">Lens Dashboards</field>
+        <field name="tag">lens_dashboard.board</field>
+        <field name="path">lens</field>
+    </record>
+    <record id="view_lens_source" model="ir.ui.view">
+        <field name="name">lens.source.list</field>
+        <field name="model">lens.source</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="model_id" domain="[('transient', '=', False)]" options="{'no_create': True, 'no_open': True}"/>
+                <field name="model"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_lens_sources" model="ir.actions.act_window">
+        <field name="name">Pinned data sources</field>
+        <field name="res_model">lens.source</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Pin frequently used data sources</p>
+            <p>Pinned sources appear first. Users only see models they can read.</p>
+        </field>
+    </record>
+    <menuitem id="menu_lens_root" name="Lens Dashboards" sequence="26"
+              web_icon="lens_dashboard,static/description/icon.svg" groups="base.group_user"/>
+    <menuitem id="menu_lens_dashboard" name="My dashboards" parent="menu_lens_root" sequence="1" action="action_lens"/>
+    <menuitem id="menu_lens_sources" name="Pinned data sources" parent="menu_lens_root" sequence="20"
+              action="action_lens_sources" groups="base.group_system"/>
+</odoo>

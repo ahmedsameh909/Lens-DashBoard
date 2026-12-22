@@ -1,0 +1,7 @@
+<odoo>
+    <record id="rule_dashboard_owner" model="ir.rule">
+        <field name="name">Lens dashboards belong to their creator and company</field>
+        <field name="model_id" ref="model_lens_dashboard"/>
+        <field name="domain_force">[('create_uid', '=', user.id), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
