@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_lens_dashboard_user,Lens dashboards,model_lens_dashboard,base.group_user,1,1,1,1
+access_lens_source_user,Lens sources,model_lens_source,base.group_user,1,0,0,0
+access_lens_source_system,Lens source settings,model_lens_source,base.group_system,1,1,1,1

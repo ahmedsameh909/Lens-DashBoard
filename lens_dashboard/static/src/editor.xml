@@ -1,0 +1,142 @@
+<templates xml:space="preserve">
+    <t t-name="lens_dashboard.BoardEditor">
+        <Dialog title="title" size="'md'">
+            <form t-on-submit.prevent="save">
+                <label class="w-100">Dashboard name
+                    <input class="form-control mt-2" t-model="state.name" maxlength="100" required="required" autofocus="autofocus"/>
+                </label>
+                <div class="text-danger" t-if="state.error" t-esc="state.error"/>
+            </form>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-on-click="save" t-att-disabled="state.busy or !state.name.trim()">Save</button>
+                <button class="btn btn-secondary" t-on-click="props.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+    <t t-name="lens_dashboard.Editor">
+        <Dialog title="title" size="'xl'" bodyClass="'ln-editor ln-scope'">
+            <form class="ln-prompt" t-on-submit.prevent="suggest">
+                <i class="fa fa-magic"/>
+                <input type="text" dir="auto" t-model="state.prompt" maxlength="300"
+                       placeholder="Describe a chart" aria-label="Describe a chart"
+                       title="Describe a chart in English or Arabic, e.g. profit for the last 6 months"/>
+                <button class="ln-btn" t-att-disabled="state.asking or !state.prompt.trim()">
+                    <i t-if="state.asking" class="fa fa-spinner fa-spin"/>Suggest chart
+                </button>
+            </form>
+            <div t-if="state.prompt.trim()" class="ln-hint">Local suggestions cover common business requests. Review the fields and filters before saving.</div>
+            <div t-if="state.error" class="alert alert-warning" role="alert" t-esc="state.error"/>
+            <div class="ln-split">
+                <section>
+                    <div class="ln-fields">
+                        <div class="ln-full ln-source">
+                            <div class="ln-source-heading">
+                                <strong>Data source <small t-esc="sources.length"/></strong>
+                                <button t-if="info" type="button" class="ln-catalog-link" t-on-click="openFields">
+                                    <i class="fa fa-columns me-1"/>All fields (<t t-esc="Object.keys(info.fields).length"/>)
+                                </button>
+                            </div>
+                            <LensPicker source="true" choices="sources" value="tile.model" disabled="state.asking"
+                                        select="(name) => this.loadSource(name)"/>
+                            <i t-if="state.loading" class="fa fa-spinner fa-spin mt-2" aria-label="Loading"/>
+                        </div>
+                        <t t-if="info">
+                            <label class="ln-full">Title
+                                <input class="form-control" dir="auto" maxlength="120" t-model="tile.title" t-att-placeholder="autoTitle"/>
+                            </label>
+                            <div t-if="tile.kind !== 'kpi'" class="ln-select ln-axis ln-row">
+                                <strong><i class="fa fa-list-ul me-1"/>Row field</strong>
+                                <LensPicker choices="options.groups" value="tile.group"
+                                            select="(key) => this.selectField('groups', key)"/>
+                            </div>
+                            <div class="ln-select ln-axis ln-column">
+                                <strong t-if="tile.kind === 'kpi'">Measure</strong>
+                                <strong t-else=""><i class="fa fa-bar-chart me-1"/>Column field</strong>
+                                <t t-set="mode" t-value="tile.agg === 'count_distinct' ? 'distinct' : 'measures'"/>
+                                <LensPicker choices="options[mode]" value="tile.measure"
+                                            select="(key) => this.selectField(mode, key)"/>
+                            </div>
+                            <t t-if="tile.kind !== 'kpi'">
+                                <label t-if="info.dates[tile.group]">Interval
+                                    <select class="form-select" t-model="tile.interval">
+                                        <option t-foreach="intervals" t-as="key" t-key="key" t-att-value="key" t-esc="key_value"/>
+                                    </select>
+                                </label>
+                                <label t-else="">Top groups
+                                    <input class="form-control" type="number" min="1" max="100" t-model.number="tile.limit"/>
+                                </label>
+                            </t>
+                            <label>Calculation
+                                <select class="form-select" t-on-change="changeCalculation">
+                                    <option t-if="tile.measure === '__count' or ledger" value="sum" selected="selected"
+                                            t-esc="info.measures[tile.measure]"/>
+                                    <t t-foreach="aggregates" t-as="key" t-key="key">
+                                        <option t-if="key === 'count_distinct' or (!ledger and tile.measure !== '__count')"
+                                                t-att-value="key" t-att-selected="tile.agg === key and !ledger and tile.measure !== '__count'"
+                                                t-esc="key_value"/>
+                                    </t>
+                                </select>
+                            </label>
+                            <details class="ln-full ln-advanced" t-att-open="state.advanced"
+                                     t-on-toggle="(ev) => this.state.advanced = ev.target.open">
+                                <summary>
+                                    <strong>Dates and filters</strong>
+                                    <span>
+                                        <i t-if="tile.domain.length" class="fa fa-filter me-1" title="Filters"/>
+                                        <t t-if="tile.date" t-esc="periods[tile.period]"/>
+                                        <t t-else="">No date filter</t>
+                                    </span>
+                                </summary>
+                                <div class="ln-fields">
+                                    <div class="ln-select"><strong>Date field</strong>
+                                        <LensPicker choices="options.dates" value="tile.date" disabled="ledger"
+                                                    select="(key) => this.selectField('dates', key)"/>
+                                    </div>
+                                    <label t-if="tile.date">Period
+                                        <select class="form-select" t-model="tile.period">
+                                            <option t-foreach="periods" t-as="key" t-key="key" t-att-value="key" t-esc="key_value"/>
+                                        </select>
+                                    </label>
+                                    <div class="ln-full ln-filter">
+                                        <b>Filters</b>
+                                        <DomainSelector t-key="tile.model" resModel="tile.model" domain="domain"
+                                                        readonly="false" update.bind="updateDomain"/>
+                                        <span t-if="state.invalidFilter" class="text-danger">Check the filter values.</span>
+                                    </div>
+                                </div>
+                            </details>
+                        </t>
+                    </div>
+                </section>
+                <section t-if="info" t-key="tile.model">
+                    <div class="ln-kinds">
+                        <button t-foreach="kinds" t-as="key" t-key="key" t-on-click="() => this.selectKind(key)"
+                                t-att-class="{'active': key === tile.kind}" t-att-aria-pressed="key === tile.kind ? 'true' : 'false'">
+                            <i t-att-class="'fa fa-' + key_value[1]"/><t t-esc="key_value[0]"/>
+                        </button>
+                    </div>
+                    <div class="ln-preview">
+                        <div class="ln-heading">
+                            <strong class="text-truncate" dir="auto" t-esc="preview.title"/>
+                            <small>Live preview</small>
+                        </div>
+                        <LensChart tile="preview" filters="props.filters" refresh="0" preview="true"
+                                   onReady="(ready) => this.state.ready = ready"/>
+                    </div>
+                    <div class="ln-swatches">
+                        <button t-foreach="colors" t-as="color" t-key="color"
+                                t-att-style="'background:' + color" t-att-title="color"
+                                t-on-click="() => this.tile.color = color_index">
+                            <i class="fa fa-check" t-if="tile.color === color_index"/>
+                        </button>
+                    </div>
+                </section>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-on-click="save"
+                        t-att-disabled="!info or !state.ready or state.saving or state.asking or state.invalidFilter">Save chart</button>
+                <button class="btn btn-secondary" t-on-click="props.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

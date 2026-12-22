@@ -1,0 +1,1403 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* lens_dashboard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 14:25+0000\n"
+"PO-Revision-Date: 2026-12-21 14:25+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0?0:n==1?1:n==2?2:n%100>=3 && n%100<=10?3:n%100>=11 && n%100<=99?4:5);\n"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.js:0
+msgid "%s by %s"
+msgstr "%s حسب %s"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid "%s only"
+msgstr "%s فقط"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid "A dashboard can contain up to 40 charts."
+msgstr "يمكن أن تحتوي لوحة المعلومات على 40 رسمًا بحد أقصى."
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Accounting"
+msgstr "المحاسبة"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+msgid "Add chart"
+msgstr "إضافة رسم"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+msgid "Add your first chart"
+msgstr "أضف أول رسم"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/plot.js:0
+msgid "All dates"
+msgstr "كل الفترات"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/fields.xml:0
+msgid "All fields"
+msgstr "كل الحقول"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+msgid "All fields ("
+msgstr "كل الحقول ("
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Analytic Entries"
+msgstr "القيود التحليلية"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+msgid "Apply dates"
+msgstr "تطبيق الفترة"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.js:0
+msgid "Area"
+msgstr "مساحي"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/fields.xml:0
+msgid "Available in the filter editor"
+msgstr "متاح في محرّر عوامل التصفية"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.js:0
+msgid "Average"
+msgstr "المتوسط"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid "Balance through %s"
+msgstr "الرصيد حتى %s"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Bank and cash balance"
+msgstr "أرصدة البنوك والنقدية"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.js:0
+msgid "Bars"
+msgstr "أشرطة"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/plot.xml:0
+msgid "Bars show zero or negative values."
+msgstr "تُعرض القيم الصفرية أو السالبة على شكل أشرطة."
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+msgid "Blank dashboard"
+msgstr "لوحة فارغة"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+msgid "Calculation"
+msgstr "طريقة الحساب"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Cash movement by partner"
+msgstr "حركة النقدية حسب الشريك"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+msgid "Chart options"
+msgstr "خيارات الرسم"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+msgid "Check the filter values."
+msgstr "راجع قيم عوامل التصفية."
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid "Check the measure, date and grouping fields."
+msgstr "راجع المقياس وحقل التاريخ وحقل التجميع."
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/suggest.py:0
+msgid "Choose 1, 3, 6 or 12 months, or use the dashboard date picker."
+msgstr "اختر شهرًا أو 3 أو 6 أو 12 شهرًا، أو حدّد الفترة من لوحة المعلومات."
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid "Choose a searchable field."
+msgstr "اختر حقلًا قابلًا للبحث."
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+msgid "Choose your own charts"
+msgstr "اختر الرسوم التي تحتاجها"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/fields.xml:0
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.js:0
+msgid "Columns"
+msgstr "أعمدة"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Commercial Events and Promotions"
+msgstr "المناسبات التجارية والعروض"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: lens_dashboard
+#: model:ir.model.fields,field_description:lens_dashboard.field_lens_dashboard__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Confirmed orders"
+msgstr "أوامر البيع المؤكدة"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Contacts and Settings"
+msgstr "جهات الاتصال والإعدادات"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Contacts by country"
+msgstr "جهات الاتصال حسب الدولة"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Contacts, Customers and Vendors"
+msgstr "جهات الاتصال والعملاء والمورّدون"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.js:0
+#: code:addons/lens_dashboard/static/src/fields.xml:0
+msgid "Count distinct"
+msgstr "عدد القيم المختلفة"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+msgid "Create your first dashboard"
+msgstr "أنشئ لوحة معلوماتك الأولى"
+
+#. module: lens_dashboard
+#: model:ir.model.fields,field_description:lens_dashboard.field_lens_dashboard__create_uid
+#: model:ir.model.fields,field_description:lens_dashboard.field_lens_source__create_uid
+msgid "Created by"
+msgstr "أنشأه"
+
+#. module: lens_dashboard
+#: model:ir.model.fields,field_description:lens_dashboard.field_lens_dashboard__create_date
+#: model:ir.model.fields,field_description:lens_dashboard.field_lens_source__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.js:0
+msgid "Custom dates"
+msgstr "فترة مخصصة"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Customer receivables"
+msgstr "مستحقات لدى العملاء"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Daily Sales Totals"
+msgstr "إجماليات المبيعات اليومية"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Daily Sales by Store and Product Family"
+msgstr "المبيعات اليومية حسب الفرع وعائلة المنتجات"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Daily sales by store"
+msgstr "المبيعات اليومية حسب الفرع"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+msgid "Dashboard name"
+msgstr "اسم اللوحة"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+#: code:addons/lens_dashboard/static/src/editor.js:0
+msgid "Dashboard period"
+msgstr "فترة اللوحة"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Data Quality Issues"
+msgstr "مشكلات جودة البيانات"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+msgid "Data source"
+msgstr "مصدر البيانات"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+#: code:addons/lens_dashboard/static/src/fields.xml:0
+msgid "Date field"
+msgstr "حقل التاريخ"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/fields.xml:0
+msgid "Date fields"
+msgstr "حقول التاريخ"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+msgid "Dates and filters"
+msgstr "التواريخ وعوامل التصفية"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.js:0
+msgid "Day"
+msgstr "يوم"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.js:0
+msgid "Delete"
+msgstr "حذف"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.js:0
+#: code:addons/lens_dashboard/static/src/board.xml:0
+msgid "Delete chart"
+msgstr "حذف الرسم"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.js:0
+#: code:addons/lens_dashboard/static/src/board.xml:0
+msgid "Delete dashboard"
+msgstr "حذف اللوحة"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.js:0
+msgid "Delete “%s”? The underlying records will be kept."
+msgstr "هل تريد حذف «%s»؟ ستبقى السجلات الأصلية كما هي."
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+msgid "Describe a chart"
+msgstr "صِف الرسم المطلوب"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid "Describe a chart in 1 to 300 characters."
+msgstr "صِف الرسم في حدود 300 حرف."
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+msgid ""
+"Describe a chart in English or Arabic, e.g. profit for the last 6 months"
+msgstr "صِف الرسم بالعربي أو الإنجليزي، مثل أرباح آخر 6 شهور"
+
+#. module: lens_dashboard
+#: model:ir.model.fields,field_description:lens_dashboard.field_lens_dashboard__display_name
+#: model:ir.model.fields,field_description:lens_dashboard.field_lens_source__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/fields.xml:0
+msgid "Display only"
+msgstr "للعرض فقط"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.js:0
+msgid "Distinct %s"
+msgstr "عدد القيم المختلفة لحقل %s"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.js:0
+msgid "Doughnut"
+msgstr "حلقي"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+msgid "Drag to reorder"
+msgstr "اسحب لتغيير الترتيب"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+msgid "Drag to resize"
+msgstr "اسحب لتغيير الحجم"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+msgid "Duplicate"
+msgstr "إنشاء نسخة"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+msgid "Duplicate dashboard"
+msgstr "نسخ اللوحة"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+#: code:addons/lens_dashboard/static/src/editor.js:0
+msgid "Edit chart"
+msgstr "تعديل الرسم"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Employees"
+msgstr "الموظفون"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid "Enter a dashboard name."
+msgstr "اكتب اسمًا للوحة."
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Expenses"
+msgstr "المصروفات"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Expenses by account"
+msgstr "المصروفات حسب الحساب"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Field Mappings"
+msgstr "ربط الحقول"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/fields.xml:0
+msgid "Field usage"
+msgstr "استخدام الحقل"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/fields.js:0
+msgid "Fields in %s"
+msgstr "حقول %s"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/fields.xml:0
+msgid "Filter"
+msgstr "تصفية"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+msgid "Filters"
+msgstr "عوامل التصفية"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Finance"
+msgstr "المالية"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+msgid "From"
+msgstr "من"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/plot.xml:0
+msgid "Group"
+msgstr "المجموعة"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid ""
+"Group balances by account or partner. Use cash movement for a time series."
+msgstr ""
+"جمّع الأرصدة حسب الحساب أو الشريك. اختر حركة النقدية لعرض التغيّر عبر الزمن."
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+#: code:addons/lens_dashboard/static/src/fields.xml:0
+msgid "Row field"
+msgstr "حقل الصف"
+
+#. module: lens_dashboard
+#: model:ir.model.fields,field_description:lens_dashboard.field_lens_dashboard__id
+#: model:ir.model.fields,field_description:lens_dashboard.field_lens_source__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Income"
+msgstr "الإيرادات"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+msgid "Interval"
+msgstr "الفاصل الزمني"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid "Invalid chart configuration."
+msgstr "إعدادات الرسم غير صالحة."
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid "Invalid filter value."
+msgstr "قيمة عامل التصفية غير صالحة."
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid "Invalid filters."
+msgstr "عوامل التصفية غير صالحة."
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Inventory"
+msgstr "المخزون"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Inventory Flows"
+msgstr "حركة المخزون"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Inventory Snapshots"
+msgstr "أرصدة المخزون التاريخية"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Invoice Analysis"
+msgstr "تحليل الفواتير"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Invoices, Bills and Journal Entries"
+msgstr "فواتير البيع والشراء والقيود اليومية"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Journal Items"
+msgstr "بنود القيود اليومية"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.js:0
+msgid "KPI"
+msgstr "مؤشر أداء"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/plot.js:0
+msgid "Last 12 months"
+msgstr "آخر 12 شهرًا"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/plot.js:0
+msgid "Last 3 months"
+msgstr "آخر 3 أشهر"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/plot.js:0
+msgid "Last 6 months"
+msgstr "آخر 6 أشهر"
+
+#. module: lens_dashboard
+#: model:ir.model.fields,field_description:lens_dashboard.field_lens_dashboard__write_uid
+#: model:ir.model.fields,field_description:lens_dashboard.field_lens_source__write_uid
+msgid "Last Updated by"
+msgstr "آخر تعديل بواسطة"
+
+#. module: lens_dashboard
+#: model:ir.model.fields,field_description:lens_dashboard.field_lens_dashboard__write_date
+#: model:ir.model.fields,field_description:lens_dashboard.field_lens_source__write_date
+msgid "Last Updated on"
+msgstr "آخر تعديل في"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+msgid "Lens"
+msgstr "Lens"
+
+#. module: lens_dashboard
+#: model:ir.model,name:lens_dashboard.model_lens_dashboard
+msgid "Lens Dashboard"
+msgstr "لوحة Lens"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+#: model:ir.actions.client,name:lens_dashboard.action_lens
+#: model:ir.ui.menu,name:lens_dashboard.menu_lens_root
+msgid "Lens Dashboards"
+msgstr "لوحات Lens"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.js:0
+msgid "Line"
+msgstr "خطّي"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+msgid "Live preview"
+msgstr "معاينة مباشرة"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+#: code:addons/lens_dashboard/static/src/plot.xml:0
+msgid "Loading"
+msgstr "جارٍ التحميل"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+msgid ""
+"Local suggestions cover common business requests. Review the fields and "
+"filters before saving."
+msgstr ""
+"المساعد المحلي يدعم طلبات الأعمال الشائعة. راجع الحقول وعوامل التصفية قبل "
+"الحفظ."
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Manufacturing"
+msgstr "التصنيع"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.js:0
+msgid "Maximum"
+msgstr "أعلى قيمة"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+msgid "Measure"
+msgstr "المقياس"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+#: code:addons/lens_dashboard/static/src/fields.xml:0
+msgid "Column field"
+msgstr "حقل العمود"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Messaging"
+msgstr "المراسلات"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.js:0
+msgid "Minimum"
+msgstr "أقل قيمة"
+
+#. module: lens_dashboard
+#: model:ir.model.fields,field_description:lens_dashboard.field_lens_source__model_id
+msgid "Model"
+msgstr "النموذج"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.js:0
+msgid "Month"
+msgstr "شهر"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Monthly Supplier KPIs"
+msgstr "مؤشرات أداء المورّدين الشهرية"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Monthly sales"
+msgstr "المبيعات الشهرية"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid "More than 365 periods. Choose a shorter range or a larger interval."
+msgstr "النتيجة تتجاوز 365 فترة. اختر نطاقًا أقصر أو فاصلًا زمنيًا أكبر."
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+msgid "Move earlier"
+msgstr "نقل للأمام"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+msgid "Move later"
+msgstr "نقل للخلف"
+
+#. module: lens_dashboard
+#: model:ir.ui.menu,name:lens_dashboard.menu_lens_dashboard
+msgid "My dashboards"
+msgstr "لوحاتي"
+
+#. module: lens_dashboard
+#: model:ir.model.fields,field_description:lens_dashboard.field_lens_dashboard__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Net cash movement"
+msgstr "صافي حركة النقدية"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Net profit"
+msgstr "صافي الربح"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.js:0
+msgid "New chart"
+msgstr "رسم جديد"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+#: code:addons/lens_dashboard/static/src/editor.js:0
+msgid "New dashboard"
+msgstr "لوحة جديدة"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid "No"
+msgstr "لا"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+#: code:addons/lens_dashboard/static/src/fields.js:0
+msgid "No date filter"
+msgstr "بدون تصفية بالتاريخ"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/fields.xml:0
+msgid "No matching fields"
+msgstr "لا توجد حقول مطابقة"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/plot.xml:0
+msgid "No matching records"
+msgstr "لا توجد سجلات مطابقة"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/fields.xml:0
+msgid "Not stored"
+msgstr "غير مخزّن"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid "Only many-to-one paths can be followed."
+msgstr "يمكن تتبّع العلاقات من نوع متعدد إلى واحد فقط."
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Operating Departments"
+msgstr "الأقسام التشغيلية"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Payments"
+msgstr "المدفوعات"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+msgid "Period"
+msgstr "الفترة"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+msgid "Pick a data source or describe the chart in Arabic or English."
+msgstr "اختر مصدر البيانات أو صِف الرسم بالعربي أو الإنجليزي."
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.js:0
+msgid "Pie"
+msgstr "دائري"
+
+#. module: lens_dashboard
+#: model_terms:ir.actions.act_window,help:lens_dashboard.action_lens_sources
+msgid "Pin frequently used data sources"
+msgstr "ثبّت مصادر البيانات الأكثر استخدامًا"
+
+#. module: lens_dashboard
+#: model:ir.model,name:lens_dashboard.model_lens_source
+msgid "Pinned dashboard source"
+msgstr "مصدر مثبّت للوحة المعلومات"
+
+#. module: lens_dashboard
+#: model:ir.actions.act_window,name:lens_dashboard.action_lens_sources
+#: model:ir.ui.menu,name:lens_dashboard.menu_lens_sources
+msgid "Pinned data sources"
+msgstr "مصادر البيانات المثبّتة"
+
+#. module: lens_dashboard
+#: model_terms:ir.actions.act_window,help:lens_dashboard.action_lens_sources
+msgid "Pinned sources appear first. Users only see models they can read."
+msgstr ""
+"تظهر المصادر المثبّتة أولًا. يرى كل مستخدم النماذج التي يملك صلاحية قراءتها "
+"فقط."
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.js:0
+msgid "Please wait for the previous change to finish."
+msgstr "انتظر حتى يتم حفظ التعديل السابق."
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Point of Sale"
+msgstr "نقطة البيع"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid "Posted entries"
+msgstr "قيود مرحّلة"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Product Categories"
+msgstr "فئات المنتجات"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Product Families"
+msgstr "عائلات المنتجات"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Product Supplier Details"
+msgstr "بيانات مورّدي المنتجات"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Product Variants"
+msgstr "متغيرات المنتجات"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Products"
+msgstr "المنتجات"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Profit and loss by month"
+msgstr "الأرباح والخسائر حسب الشهر"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Projects"
+msgstr "المشروعات"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Purchase Analysis"
+msgstr "تحليل المشتريات"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Purchase Order Lines"
+msgstr "بنود أوامر الشراء"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Purchase Orders"
+msgstr "أوامر الشراء"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Purchases"
+msgstr "المشتريات"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Purchases by vendor"
+msgstr "المشتريات حسب المورّد"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.js:0
+msgid "Quarter"
+msgstr "ربع سنة"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Record count"
+msgstr "عدد السجلات"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+msgid "Refresh"
+msgstr "تحديث"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+#: code:addons/lens_dashboard/static/src/editor.js:0
+msgid "Rename dashboard"
+msgstr "تغيير اسم اللوحة"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Replenishment Policies"
+msgstr "سياسات تجديد المخزون"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Reporting Periods"
+msgstr "فترات التقارير"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Sales"
+msgstr "المبيعات"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Sales Analysis"
+msgstr "تحليل المبيعات"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Sales Forecast Periods"
+msgstr "فترات توقعات المبيعات"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Sales History"
+msgstr "سجل المبيعات"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Sales Order Lines"
+msgstr "بنود أوامر البيع"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Sales Orders"
+msgstr "أوامر البيع"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Sales amount"
+msgstr "قيمة المبيعات"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Sales by location"
+msgstr "المبيعات حسب الموقع"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Sales by team"
+msgstr "المبيعات حسب الفريق"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Sales profit"
+msgstr "ربح المبيعات"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+msgid "Save"
+msgstr "حفظ"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+msgid "Save chart"
+msgstr "حفظ الرسم"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/fields.js:0
+#: code:addons/lens_dashboard/static/src/fields.xml:0
+msgid "Search by field name or type"
+msgstr "ابحث باسم الحقل أو نوعه"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/fields.js:0
+msgid "Search by name, app, model or table"
+msgstr "ابحث بالاسم أو التطبيق أو الموديل أو الجدول"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid "Select a persistent business model."
+msgstr "اختر نموذج بيانات دائمًا."
+
+#. module: lens_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+#: code:addons/lens_dashboard/static/src/board.js:0
+msgid "Select a valid start and end date."
+msgstr "حدّد تاريخ بداية ونهاية صالحين."
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Source Datasets"
+msgstr "مجموعات البيانات المصدرية"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+msgid "Start with your company data or build a dashboard from scratch."
+msgstr "ابدأ بقالب يستخدم بيانات شركتك أو أنشئ لوحة فارغة."
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Stock Locations"
+msgstr "مواقع التخزين"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Stock Move Lines"
+msgstr "بنود حركات المخزون"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Stock Moves"
+msgstr "حركات المخزون"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Stock by product"
+msgstr "المخزون حسب المنتج"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Stock on Hand"
+msgstr "المخزون المتوفر"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Stockouts"
+msgstr "حالات نفاد المخزون"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Stores"
+msgstr "الفروع"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+msgid "Suggest chart"
+msgstr "اقتراح رسم"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.js:0
+msgid "Sum"
+msgstr "المجموع"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Supply Risk Profiles"
+msgstr "مخاطر التوريد"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid "Switch to the dashboard company first."
+msgstr "انتقل أولًا إلى الشركة التابعة لها اللوحة."
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.js:0
+msgid "Table"
+msgstr "جدول"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Technical"
+msgstr "تقني"
+
+#. module: lens_dashboard
+#: model:ir.model.fields,field_description:lens_dashboard.field_lens_source__model
+msgid "Technical name"
+msgstr "الاسم التقني"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid "This data source is unavailable."
+msgstr "مصدر البيانات غير متاح."
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid "This measure has no currency field."
+msgstr "هذا المقياس ليس له حقل عملة."
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/plot.js:0
+msgid "This month"
+msgstr "هذا الشهر"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/plot.js:0
+msgid "This quarter"
+msgstr "هذا الربع"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid "This request needs an installed application and access to its data."
+msgstr "يتطلب هذا الطلب تثبيت التطبيق المعني وتوفر صلاحية الوصول لبياناته."
+
+#. module: lens_dashboard
+#: model:ir.model.constraint,message:lens_dashboard.constraint_lens_source_unique_model
+msgid "This source is already pinned."
+msgstr "هذا المصدر مثبّت بالفعل."
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/plot.js:0
+msgid "This week"
+msgstr "هذا الأسبوع"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/plot.js:0
+msgid "This year"
+msgstr "هذا العام"
+
+#. module: lens_dashboard
+#: model:ir.model.fields,field_description:lens_dashboard.field_lens_dashboard__tiles
+msgid "Tiles"
+msgstr "الرسوم"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+msgid "Title"
+msgstr "العنوان"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+msgid "To"
+msgstr "إلى"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/plot.js:0
+msgid "Today"
+msgstr "اليوم"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid "Top %s"
+msgstr "أعلى %s"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Top customers"
+msgstr "أفضل العملاء"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.xml:0
+msgid "Top groups"
+msgstr "عدد المجموعات"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Top products"
+msgstr "أعلى المنتجات مبيعًا"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Transfers and Deliveries"
+msgstr "التحويلات والتسليمات"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/suggest.py:0
+msgid "Try a measure such as sales, profit, expenses or stock."
+msgstr "جرّب مقياسًا مثل المبيعات أو الأرباح أو المصروفات أو المخزون."
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/plot.js:0
+msgid "Unable to load chart."
+msgstr "تعذّر تحميل الرسم."
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Units sold"
+msgstr "الوحدات المباعة"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid "Unknown reporting period."
+msgstr "فترة التقرير غير معروفة."
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid "Unspecified"
+msgstr "غير محدد"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Untaxed sales"
+msgstr "المبيعات قبل الضريبة"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid "Use a simple field comparison in each filter."
+msgstr "استخدم مقارنة بسيطة في كل عامل تصفية."
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/catalog.py:0
+msgid "Vendor payables"
+msgstr "مستحقات المورّدين"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+msgid "View records"
+msgstr "عرض السجلات"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Warehouses"
+msgstr "المستودعات"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/sources.py:0
+msgid "Weather History"
+msgstr "سجل الطقس"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.js:0
+msgid "Week"
+msgstr "أسبوع"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/editor.js:0
+msgid "Year"
+msgstr "سنة"
+
+#. module: lens_dashboard
+#. odoo-python
+#: code:addons/lens_dashboard/models/dashboard.py:0
+msgid "Yes"
+msgstr "نعم"
+
+#. module: lens_dashboard
+#. odoo-javascript
+#: code:addons/lens_dashboard/static/src/board.xml:0
+msgid "charts"
+msgstr "رسوم"

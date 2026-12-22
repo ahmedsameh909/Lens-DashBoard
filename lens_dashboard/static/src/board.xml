@@ -1,0 +1,119 @@
+<templates xml:space="preserve">
+    <t t-name="lens_dashboard.Board">
+        <main class="o_action o_action_delegate_scroll ln-board ln-scope">
+            <div class="o_content" t-ref="content" tabindex="0">
+                <div class="ln-page">
+                    <header class="ln-toolbar">
+                        <div class="ln-ident">
+                            <img t-if="!board" src="/lens_dashboard/static/description/icon.svg" alt="Lens" width="44" height="44"/>
+                            <div>
+                                <div class="ln-eyebrow" t-esc="home.company"/>
+                                <Dropdown t-if="board">
+                                    <button class="ln-title">
+                                        <span class="text-truncate" dir="auto" t-esc="board.name"/>
+                                        <i class="fa fa-angle-down"/>
+                                    </button>
+                                    <t t-set-slot="content">
+                                        <DropdownItem t-foreach="state.boards" t-as="item" t-key="item.id"
+                                                      onSelected="() => this.state.selected = item.id">
+                                            <i t-if="board.id === item.id" class="fa fa-check me-2"/><t t-esc="item.name"/>
+                                        </DropdownItem>
+                                        <div class="dropdown-divider"/>
+                                        <DropdownItem onSelected="() => this.boardDialog(null, true)">Rename dashboard</DropdownItem>
+                                        <DropdownItem onSelected="() => this.boardDialog(this.board)">Duplicate dashboard</DropdownItem>
+                                        <DropdownItem class="'text-danger'" onSelected="() => this.removeBoard()">Delete dashboard</DropdownItem>
+                                    </t>
+                                </Dropdown>
+                                <h2 t-else="" class="ln-title">Lens Dashboards</h2>
+                            </div>
+                            <Dropdown t-if="board">
+                                <button class="ln-icon" title="New dashboard" aria-label="New dashboard"><i class="fa fa-plus"/></button>
+                                <t t-set-slot="content">
+                                    <DropdownItem onSelected="() => this.boardDialog()">Blank dashboard</DropdownItem>
+                                    <DropdownItem t-foreach="home.templates" t-as="option" t-key="option.name"
+                                                  onSelected="() => this.boardDialog(option)"><t t-esc="option.name"/></DropdownItem>
+                                </t>
+                            </Dropdown>
+                        </div>
+                        <div class="ln-tools" t-if="board and board.tiles.length">
+                            <div class="ln-period">
+                                <i class="fa fa-calendar-o"/>
+                                <select aria-label="Dashboard period" t-on-change="changePeriod">
+                                    <option t-foreach="periods" t-as="key" t-key="key" t-att-value="key"
+                                            t-att-selected="state.period === key" t-esc="key_value"/>
+                                </select>
+                            </div>
+                            <button class="ln-icon" title="Refresh" aria-label="Refresh" t-on-click="() => this.state.refresh++">
+                                <i class="fa fa-refresh"/>
+                            </button>
+                            <button class="ln-btn" t-on-click="() => this.chartDialog()" t-att-disabled="state.busy">
+                                <i class="fa fa-plus"/>Add chart
+                            </button>
+                        </div>
+                    </header>
+                    <form t-if="board and board.tiles.length and state.period === 'custom'" class="ln-dates" t-on-submit.prevent="applyDates">
+                        <label>From <input type="date" required="required" t-model="state.start"/></label>
+                        <label>To <input type="date" required="required" t-model="state.end"/></label>
+                        <button class="ln-btn">Apply dates</button>
+                    </form>
+                    <section t-if="!board" class="ln-welcome">
+                        <h1>Create your first dashboard</h1>
+                        <p>Start with your company data or build a dashboard from scratch.</p>
+                        <div class="ln-starters">
+                            <button t-foreach="home.templates" t-as="item" t-key="item.name" t-on-click="() => this.boardDialog(item)">
+                                <div class="ln-art" t-att-class="{'ln-sale': item.tiles[0].model === 'sale.report'}">
+                                    <svg viewBox="0 0 240 110" fill="none" aria-hidden="true">
+                                        <rect x="9" y="7" width="222" height="96" rx="9" fill="white"/>
+                                        <path d="M25 30H76 M95 30H145 M164 30H215" stroke="currentColor" stroke-opacity=".18" stroke-width="15" stroke-linecap="round"/>
+                                        <path d="M20 60H142 M20 84H142" stroke="#edf0f6"/>
+                                        <path d="M20 82L38 71L55 76L77 54L96 65L119 58L139 46" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+                                        <circle cx="190" cy="68" r="17" stroke="#efb369" stroke-width="11"/>
+                                        <circle cx="190" cy="68" r="17" stroke="currentColor" stroke-width="11" stroke-dasharray="69 110" transform="rotate(-90 190 68)"/>
+                                    </svg>
+                                </div>
+                                <strong><t t-esc="item.name"/><i class="fa fa-plus"/></strong>
+                                <span><t t-esc="item.tiles.length"/> charts</span>
+                            </button>
+                            <button t-on-click="() => this.boardDialog()">
+                                <div class="ln-art ln-blank"><i class="fa fa-plus"/></div>
+                                <strong>Blank dashboard</strong><span>Choose your own charts</span>
+                            </button>
+                        </div>
+                    </section>
+                    <section t-elif="!board.tiles.length" class="ln-welcome">
+                        <h1>Add your first chart</h1>
+                        <p>Pick a data source or describe the chart in Arabic or English.</p>
+                        <button class="ln-btn" t-on-click="() => this.chartDialog()"><i class="fa fa-plus"/>Add chart</button>
+                    </section>
+                    <section t-else="" class="ln-grid" t-ref="grid">
+                        <article t-foreach="board.tiles" t-as="tile" t-key="board.id + '-' + tile_index" t-att-data-index="tile_index"
+                                 class="ln-tile" t-att-class="{'ln-kpi': tile.kind === 'kpi'}"
+                                 t-att-style="'--cols:' + tile.width + ';--rows:' + tile.height + ';--accent:' + colors[tile.color]">
+                            <LensChart tile="tile" filters="state.filters" refresh="state.refresh" t-slot-scope="chart">
+                                <div class="ln-heading">
+                                    <span class="ln-grip" title="Drag to reorder"><i class="fa fa-ellipsis-v"/><i class="fa fa-ellipsis-v"/></span>
+                                    <span t-if="tile.kind === 'kpi'" class="ln-symbol">
+                                        <i t-att-class="'fa fa-' + (icons[tile.measure] || 'hashtag')"/>
+                                    </span>
+                                    <strong class="text-truncate" t-att-title="tile.title"><bdi t-esc="tile.title"/></strong>
+                                    <Dropdown>
+                                        <button class="ln-icon" title="Chart options" aria-label="Chart options"><i class="fa fa-ellipsis-h"/></button>
+                                        <t t-set-slot="content">
+                                            <DropdownItem onSelected="() => this.chartDialog(tile_index)">Edit chart</DropdownItem>
+                                            <DropdownItem t-if="chart.ready" onSelected="chart.open">View records</DropdownItem>
+                                            <DropdownItem onSelected="() => this.duplicate(tile_index)">Duplicate</DropdownItem>
+                                            <DropdownItem t-if="!tile_first" onSelected="() => this.move(tile_index, tile_index - 1)">Move earlier</DropdownItem>
+                                            <DropdownItem t-if="!tile_last" onSelected="() => this.move(tile_index, tile_index + 1)">Move later</DropdownItem>
+                                            <DropdownItem class="'text-danger'" onSelected="() => this.removeChart(tile_index)">Delete chart</DropdownItem>
+                                        </t>
+                                    </Dropdown>
+                                </div>
+                            </LensChart>
+                            <span class="ln-resize" title="Drag to resize" t-on-pointerdown.prevent="(ev) => this.startResize(ev, tile_index)"/>
+                        </article>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </t>
+</templates>
